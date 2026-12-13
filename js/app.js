@@ -1,6 +1,9 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const P = window.PRODUCTS, S = window.SITE, page = document.body.dataset.page;
+let currentTheme = "light";
+try { currentTheme = localStorage.getItem("roseva-theme") === "dark" ? "dark" : "light"; } catch {}
+document.documentElement.dataset.theme = currentTheme;
 const wa = (t) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
 const HI = "Hello Roseva! 🌸\n\nI am interested in your beautiful candle collection. I would like to know more about your products and pricing.\n\nThank you!";
 const pk = (q) => `${q} ${q === 1 ? "piece" : "pieces"}`;
@@ -11,7 +14,21 @@ const bulk = tile("images/banners/bulk-orders.jpeg", "Bulk orders are available"
 // header, footer, floating WhatsApp
 const nav = [["home", "index.html", "Home"], ["products", "products.html", "Our Products"], ["gallery", "gallery.html", "Gallery"], ["about", "about.html", "About Us"], ["contact", "contact.html", "Contact Us"]];
 const act = page === "product" ? "products" : page;
-$("#hdr").innerHTML = `<div class="nav"><a class="logo" href="index.html"><img src="images/logo/logo.jpeg" alt="Roseva Candles"><span class="hdr-text" id="hdrText">Roséva</span></a><nav class="links" id="links">${nav.map((n) => `<a href="${n[1]}"${n[0] === act ? ' class="on"' : ""}>${n[2]}</a>`).join("")}<a class="wabtn" href="${wa(HI)}" target="_blank" rel="noopener">WhatsApp us</a></nav><a class="btn sm hide-m" href="${wa(HI)}" target="_blank" rel="noopener">WhatsApp us</a><button class="burger" aria-label="Menu" aria-expanded="false">☰</button></div>`;
+$("#hdr").innerHTML = `<div class="nav"><a class="logo" href="index.html"><img src="images/logo/logo.jpeg" alt="Roseva Candles"><span class="hdr-text" id="hdrText">Roséva</span></a><nav class="links" id="links">${nav.map((n) => `<a href="${n[1]}"${n[0] === act ? ' class="on"' : ""}>${n[2]}</a>`).join("")}<a class="wabtn" href="${wa(HI)}" target="_blank" rel="noopener">WhatsApp us</a></nav><a class="btn sm hide-m" href="${wa(HI)}" target="_blank" rel="noopener">WhatsApp us</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button><button class="burger" aria-label="Menu" aria-expanded="false">☰</button></div>`;
+const themeToggle = $(".theme-toggle");
+const syncThemeToggle = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggle.textContent = dark ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+};
+syncThemeToggle();
+themeToggle.onclick = () => {
+  currentTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = currentTheme;
+  try { localStorage.setItem("roseva-theme", currentTheme); } catch {}
+  syncThemeToggle();
+};
 $(".burger").onclick = (e) => { const o = $("#links").classList.toggle("open"); document.body.classList.toggle("menu-open", o); e.currentTarget.setAttribute("aria-expanded", o); e.currentTarget.textContent = o ? "✕" : "☰"; };
 $("#ftr").innerHTML = `<div class="ft"><div><img src="images/logo/logo.jpeg" alt="Roseva Candles"><p style="margin-top:12px;max-width:300px">Roseva is a home-based handmade candle brand. Made with Love, Lit with Happiness.</p></div><div><h4>Explore</h4><ul>${nav.map((n) => `<li><a href="${n[1]}">${n[2]}</a></li>`).join("")}</ul></div><div><h4>Say hello</h4><ul><li>Instagram: <a href="${S.instagramUrl}" target="_blank" rel="noopener">${S.instagramHandle}</a></li><li>Email: <a href="mailto:${S.email}">${S.email}</a></li></ul></div></div><p class="copy">© ${new Date().getFullYear()} Roseva Candles. All rights reserved.</p>`;
 document.body.insertAdjacentHTML("beforeend", `<a class="fab" href="${wa(HI)}" target="_blank" rel="noopener" aria-label="Chat with Roseva on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>WhatsApp</span></a>`);

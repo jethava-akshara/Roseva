@@ -1,4 +1,5 @@
-:root{--dk:#C2447A;--dk2:#A8386A;--lt:#FEF0F4;--lt2:#FFF8FA;--md:#F8C6D6;--ink:#4A2230;--r:22px}
+:root{--dk:#C2447A;--dk2:#A8386A;--lt:#FEF0F4;--lt2:#FFF8FA;--md:#F8C6D6;--ink:#4A2230;--surface:#fff;--control:#fff;--header:rgba(255,248,250,.93);--footer:#C2447A;--footer-ink:#fff;--r:22px}
+:root[data-theme="dark"]{color-scheme:dark;--dk:#F1A9C7;--dk2:#F6C2D6;--lt:#35232C;--lt2:#21181D;--md:#694353;--ink:#F7EAF0;--surface:#30232A;--control:#2B2026;--header:rgba(33,24,29,.94);--footer:#171116;--footer-ink:#F7EAF0}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font:16px/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--lt2);overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}
@@ -8,11 +9,12 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--dk);line-height:1.2;font
 .btn{display:inline-block;border:1.5px solid var(--dk);background:var(--dk);color:#fff;border-radius:99px;padding:12px 26px;cursor:pointer;font:inherit;transition:.25s}
 .btn:hover{background:var(--dk2);border-color:var(--dk2);transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--dk)}.btn.ghost:hover{background:var(--dk);color:#fff}
 .btn.sm{padding:9px 18px;font-size:14px;text-align:center}.btn.big{display:block;text-align:center;margin-top:22px;padding:15px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,248,250,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--md)}
+header{position:sticky;top:0;z-index:40;background:var(--header);backdrop-filter:blur(8px);border-bottom:1px solid var(--md)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;max-width:1160px;margin:auto}
 .logo{display:flex;align-items:center;gap:10px;font:600 22px Fraunces,serif;color:var(--dk)}.logo img{width:48px;height:48px;border-radius:50%}
 .links{display:flex;gap:4px}.links a{padding:8px 14px;border-radius:99px;font-size:15px;transition:.2s}.links a.on,.links a:hover{background:var(--lt);color:var(--dk)}.wabtn{display:none}
 .burger{display:none;background:none;border:0;font-size:28px;color:var(--dk);cursor:pointer}
+.theme-toggle{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1.5px solid var(--md);border-radius:50%;background:var(--surface);color:var(--dk);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}.theme-toggle:hover{background:var(--lt);transform:rotate(-12deg)}.theme-toggle:focus-visible{outline:3px solid var(--dk);outline-offset:3px}
 @media(max-width:900px){.burger{display:block}.hide-m{display:none}.wabtn{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--lt2);padding:10px 18px 18px;border-bottom:1px solid var(--md)}.links.open{display:flex}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(var(--lt),var(--lt2));padding:56px 0 44px;text-align:center}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -59,3 +61,13 @@ footer{background:var(--dk);color:#fff;margin-top:20px;padding:46px 18px 20px}.f
 .wm-anim .hdr-text{visibility:hidden}.wm-anim.wm-docked .hdr-text{visibility:visible}
 body.menu-open #wm{z-index:30}
 #tag{transition:opacity .7s .1s,transform .7s .1s}.wm-anim #tag{opacity:0;transform:translateY(10px)}.wm-anim.wm-docked #tag{opacity:1;transform:none}
+
+/* Theme surfaces and controls */
+:root[data-theme="dark"] body{background:var(--lt2);color:var(--ink)}
+:root[data-theme="dark"] header{background:var(--header)}
+:root[data-theme="dark"] .links.open{background:var(--lt2)}
+:root[data-theme="dark"] .slide a,:root[data-theme="dark"] .slide span,:root[data-theme="dark"] .dots,:root[data-theme="dark"] .arrows button,:root[data-theme="dark"] .card,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .why b,:root[data-theme="dark"] .packs button,:root[data-theme="dark"] .info li,:root[data-theme="dark"] .form{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .form input,:root[data-theme="dark"] .form select,:root[data-theme="dark"] .form textarea{background:var(--control);color:var(--ink)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#2A1420}
+:root[data-theme="dark"] footer{background:var(--footer);color:var(--footer-ink)}
+:root[data-theme="dark"] .nv{background:rgba(48,35,42,.92);color:var(--dk)}
