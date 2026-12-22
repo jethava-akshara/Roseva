@@ -170,3 +170,13 @@ footer,:root[data-theme="dark"] footer{background:var(--footer);color:var(--foot
 
 .pdp-section.sec{padding-top:clamp(12px,1.4vw,22px);padding-bottom:clamp(36px,5vw,72px)}
 .tile img{height:auto;aspect-ratio:1.61;object-fit:contain}
+
+@keyframes roseva-page-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.page-entering main{animation:roseva-page-in .34s ease-out both}
+body.page-leaving main{opacity:0;transform:translateY(-5px);transition:opacity .16s ease,transform .16s ease;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  body.page-entering main,body.page-leaving main{animation:none;transition:none;opacity:1;transform:none;pointer-events:auto}
+}

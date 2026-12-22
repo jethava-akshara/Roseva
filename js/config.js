@@ -4,5 +4,5 @@ window.SITE = {
   email: "rosevacandles@gmail.com",
   instagramHandle: "_roseva02",
   instagramUrl: "https://www.instagram.com/_roseva02/",
-  youtubeUrl: "", // add when ready
+  youtubeUrl: "https://www.youtube.com/@RosevaCandles",
 };
