@@ -1,4 +1,6 @@
 (() => {
+  // Let supported browsers cross-fade the two documents without a loading flash.
+  if (window.isSecureContext && "CSSViewTransitionRule" in window && location.protocol !== "file:") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const body = document.body;
   if (!body) return;
@@ -31,7 +33,7 @@
     if (body.classList.contains("page-leaving")) return;
     body.classList.remove("page-entering");
     body.classList.add("page-leaving");
-    navigationTimer = setTimeout(() => { location.href = destination.href; }, 160);
+    navigationTimer = setTimeout(() => { location.href = destination.href; }, 120);
     setTimeout(() => body.classList.remove("page-leaving"), 1500);
   });
 })();

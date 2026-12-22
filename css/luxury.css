@@ -95,9 +95,11 @@ footer,:root[data-theme="dark"] footer{background:var(--footer);color:var(--foot
 .fab{background:#286b4b;color:#fff;border:1px solid rgba(255,255,255,.2)}
 .rv{opacity:1;transform:none}
 .floral-atmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
-.floral-float{position:absolute;top:-12vh;left:var(--x);width:var(--size);height:var(--size);color:var(--dk);opacity:var(--alpha);animation:drift var(--duration) linear var(--delay) infinite;will-change:transform}
+.floral-float{position:absolute;top:-12vh;left:var(--x);width:var(--size);height:var(--size);color:#c66b86;opacity:var(--alpha);animation:drift var(--duration) linear var(--delay) infinite}
+.floral-float.rose{color:#a94c6c}
 .floral-float.leaf{color:#648063}
-:root[data-theme="dark"] .floral-float.leaf{color:#91aa82}
+:root[data-theme="dark"] .floral-float{color:#efa9bd}
+:root[data-theme="dark"] .floral-float.leaf{color:#a2bb91}
 .floral-float svg{width:100%;height:100%;display:block}
 @keyframes drift{
   0%{transform:translate3d(0,-5vh,0) rotate(-25deg)}
@@ -115,7 +117,7 @@ footer,:root[data-theme="dark"] footer{background:var(--footer);color:var(--foot
   .hero-copy{padding:8px 0 0}
   .hero-copy h1{font-size:clamp(53px,13vw,80px);margin:17px 0}
   .hero-art img{height:clamp(300px,100vw,470px)}
-  .floral-float:nth-child(n+7){display:none}
+  .floral-float:nth-child(n+15){display:none}
   .head{gap:12px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .cb{padding:12px}
@@ -171,12 +173,20 @@ footer,:root[data-theme="dark"] footer{background:var(--footer);color:var(--foot
 .pdp-section.sec{padding-top:clamp(12px,1.4vw,22px);padding-bottom:clamp(36px,5vw,72px)}
 .tile img{height:auto;aspect-ratio:1.61;object-fit:contain}
 
-@keyframes roseva-page-in{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-body.page-entering main{animation:roseva-page-in .34s ease-out both}
-body.page-leaving main{opacity:0;transform:translateY(-5px);transition:opacity .16s ease,transform .16s ease;pointer-events:none}
+/* Cross-document transitions keep the page in place and blend only opacity. */
+@view-transition{navigation:auto}
+@keyframes roseva-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes roseva-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes roseva-tint{from{opacity:.13}to{opacity:0}}
+::view-transition-group(root){animation:none;background:#f4e5e3}
+:root[data-theme="dark"]::view-transition-group(root){background:#30232b}
+::view-transition-old(root){animation:roseva-fade-out .28s ease both;mix-blend-mode:normal}
+::view-transition-new(root){animation:roseva-fade-in .28s ease both;mix-blend-mode:normal}
+/* Opacity-only fallback for local files and browsers without page transitions. */
+body.page-entering main{animation:roseva-fade-in .24s ease-out both}
+body.page-leaving main{opacity:.72;transition:opacity .12s ease}
+body.page-entering::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(ellipse at 70% 20%,#e8a4ba,transparent 70%);animation:roseva-tint .24s ease-out both}
 @media(prefers-reduced-motion:reduce){
-  body.page-entering main,body.page-leaving main{animation:none;transition:none;opacity:1;transform:none;pointer-events:auto}
+  @view-transition{navigation:none}
+  body.page-entering main,body.page-leaving main,body.page-entering::after{animation:none;transition:none;opacity:1}
 }

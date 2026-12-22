@@ -8,13 +8,15 @@
   const layer = document.createElement("div");
   layer.className = "floral-atmosphere";
   layer.setAttribute("aria-hidden", "true");
-  const positions = [2, 94, 9, 86, 1, 97, 19, 79, 5, 91, 32, 70];
+  const positions = [2, 94, 9, 86, 1, 97, 19, 79, 5, 91, 32, 70, 13, 89, 24, 76, 4, 96, 39, 63, 16, 83, 28, 72];
   positions.forEach((x, i) => {
     const type = ["petal", "leaf", "rose", "petal", "leaf"][i % 5];
     const el = document.createElement("span");
     el.className = "floral-float " + type;
-    el.style.cssText = `--x:${x}%;--size:${18 + (i % 4) * 6}px;--alpha:${i < 6 ? .14 : .08};--duration:${26 + (i % 5) * 4}s;--delay:-${i * 3.7}s`;
-    el.innerHTML = shapes[type];
+    el.style.cssText = `--x:${x}%;--size:${22 + (i % 4) * 7}px;--alpha:${.19 + (i % 3) * .035};--duration:${23 + (i % 5) * 3}s;--delay:-${i * 2.1}s`;
+    el.innerHTML = type === "rose"
+      ? shapes[type].replace("<g fill=", '<path fill="currentColor" opacity=".35" d="M24 42C11 39 5 31 7 21 2 13 11 6 18 8c5-6 13-5 18 1 10 1 12 10 7 17 0 9-8 16-19 16Z"/><g fill=')
+      : shapes[type];
     layer.appendChild(el);
   });
   document.body.prepend(layer);
