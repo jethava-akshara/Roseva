@@ -10,7 +10,7 @@ const card = (p) => `<a class="card rv" href="product.html?p=${p.slug}"><div cla
 const tile = (img, h, t, href, ext) => `<a class="tile rv" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${t}</p></div></a>`;
 const bulk = tile("images/banners/bulk-orders.jpeg", "Bulk orders are available", "Perfect for gifting on any occasion. Tap to ask on WhatsApp.", wa("Hello Roseva! 🌸\n\nI would like to place a bulk order. Please share the details.\n\nThank you!"), 1);
 // header, footer, floating WhatsApp
-const nav = [["home", "index.html", "Home"], ["products", "products.html", "Our Products"], ["reviews", "reviews.html", "Client Reviews"], ["about", "about.html", "About Us"], ["contact", "contact.html", "Contact Us"]];
+const nav = [["home", "index.html", "Home"], ["products", "products.html", "Our Products"], ["about", "about.html", "About Us"], ["contact", "contact.html", "Contact Us"]];
 const act = page === "product" ? "products" : page;
 $("#hdr").innerHTML = `<div class="nav"><a class="logo" href="index.html"><img src="images/logo/logo.jpeg" alt="Roseva Candles"><span class="hdr-text" id="hdrText">Roséva</span></a><nav class="links" id="links">${nav.map(n => `<a href="${n[1]}"${n[0] === act ? ' class="on"' : ""}>${n[2]}</a>`).join("")}</nav><div class="nav-actions"><a class="btn sm nav-whatsapp" href="${wa(HI)}" target="_blank" rel="noopener">WhatsApp us</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button><button class="burger" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button></div></div>`;
 
