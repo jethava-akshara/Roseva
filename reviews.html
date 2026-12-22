@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Client Reviews | Roseva Candles</title>
+  <meta name="description" content="Share your experience with Roseva Candles and read client reviews.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/luxury.css">
+</head>
+<body data-page="reviews">
+  <header id="hdr"></header>
+  <main>
+    <section class="wrap sec">
+      <div class="reviews-layout">
+        <p class="section-kicker">Your experiences</p>
+        <h1>Client Reviews</h1>
+        <p class="lead">Tell us about your Roseva candle. Your experience helps other clients choose their next bloom.</p>
+        <form id="review-form" class="review-form" >
+          <h2>Write a review</h2>
+          <label>Display name
+            <input name="name" autocomplete="nickname" required minlength="2" maxlength="60" placeholder="Your name">
+          </label>
+          <label>Rating
+            <select name="rating" required>
+              <option value="">Choose a rating</option>
+              <option value="5">5 — Excellent</option>
+              <option value="4">4 — Very good</option>
+              <option value="3">3 — Good</option>
+              <option value="2">2 — Fair</option>
+              <option value="1">1 — Poor</option>
+            </select>
+          </label>
+          <label>Your review
+            <textarea name="message" required minlength="10" maxlength="1000" rows="5" placeholder="Share your experience"></textarea>
+          </label>
+          <p class="review-status">Your display name, rating and review may appear publicly. Please do not include private contact details.</p>
+          <button class="btn" type="submit" disabled>Submit review</button>
+          <p id="review-status" class="review-status" role="status" aria-live="polite">Loading reviews…</p>
+        </form>
+        <section aria-labelledby="all-reviews">
+          <h2 id="all-reviews" style="margin-top:44px">All client reviews</h2>
+          <div id="review-list" class="review-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer id="ftr"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/botanical.js"></script>
+  <script src="js/published-reviews.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>
