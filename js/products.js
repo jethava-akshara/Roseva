@@ -29,5 +29,6 @@ const L = [
   { slug:"big-christmas-tree-candle", name:"Big Christmas Tree Candle", tagline:"A sculptural festive tree.", description:"A tall, layered Christmas tree candle.", photos:1 },
   { slug:"fragrance-jar-candle", name:"Fragrance Jar", tagline:"A collection of scented glass jars.", description:"Available in Mogra, Rose, Lavender, Sandalwood and Lemongrass fragrances.", photos:1 },
   { slug:"tiny-fragrance-jars", name:"Tiny Fragrance Jars", note:"Lavender · Coffee · Fruit Basket · Rose · Camphor · Lemongrass · Mogra", tagline:"Little jars, lovely fragrances.", description:"Tiny scented jar candles in Lavender, Coffee, Fruit Basket, Rose, Camphor, Lemongrass and Mogra fragrances.", photos:8 },
+  { slug:"triple-bloom-fragrance-card-candles", name:"Triple Bloom Fragrance Card Candles", note:"Available in eight colour variations", tagline:"A little floral gift, ready to share.", description:"Triple bloom candles presented on illustrated fragrance cards, ideal for wedding favours, birthday returns and other special occasions.", photos:9 },
 ];
 window.PRODUCTS = L.map(p => ({ ...p, images: Array.from({ length: p.photos }, (_, i) => `images/products/${p.slug}/${i + 1}.jpg`) }));
